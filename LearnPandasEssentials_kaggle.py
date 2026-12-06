@@ -1,20 +1,26 @@
-# %% [markdown]
-# # Pandas Playbook — Reproducible Data Foundations for AI & Enterprise Workflows
-# **Author:** Inder P. Singh | **Repository:** `https://github.com/Inder-P-Singh/pandas-playbook`
+# Pandas Playbook — Reproducible Data Foundations for AI & Enterprise Workflows
+# Author: Inder P. Singh | Repository: https://github.com/Inder-P-Singh/pandas-playbook
 #
-# ### What This Playbook Covers
-# This consolidated, self-contained notebook brings together four core **Pandas** workflows designed for data analysts, ML engineers, and AI builders:
-# 1. **Quickstart & Basic Operations:** Loading tabular data, inspecting schemas/dtypes, selecting columns and slices (`.loc` / `.iloc`), conditional filtering, and exporting reports.
-# 2. **Data Cleaning & Data Types:** Detecting missing values, applying imputation vs. row filtering, enforcing nullable dtypes (`Int64`), parsing dates, deduplicating records, and optimizing memory with `category` dtypes.
-# 3. **Groupby, Merge & Pivot Tables:** Aggregating metrics by region/segment, joining sales and customer datasets (`left` and `inner` joins), building `pivot_table` summaries, and generating visual summaries.
-# 4. **Time Series Analysis & Resampling:** Indexing timestamps, resampling into monthly series, computing rolling averages, and exporting time-series reports and charts.
+# What This Playbook Covers:
+# This consolidated, self-contained script brings together four core Pandas workflows
+# designed for data analysts, ML engineers, and AI builders:
+# 1. Quickstart & Basic Operations: Loading tabular data, inspecting schemas/dtypes,
+#    selecting columns and slices (.loc / .iloc), conditional filtering, and exporting reports.
+# 2. Data Cleaning & Data Types: Detecting missing values, applying imputation vs. row
+#    filtering, enforcing nullable dtypes (Int64), parsing dates, deduplicating records,
+#    and optimizing memory with category dtypes.
+# 3. Groupby, Merge & Pivot Tables: Aggregating metrics by region/segment, joining sales
+#    and customer datasets (left and inner joins), building pivot_table summaries, and
+#    generating visual summaries.
+# 4. Time Series Analysis & Resampling: Indexing timestamps, resampling into monthly series,
+#    computing rolling averages, and exporting time-series reports and charts.
 #
-# ### Why This Matters for Fourth Industrial Revolution (4IR) & AI Workflows
-# In Agentic AI systems, downstream models, RAG/analytics pipelines, and automated decisions are only as reliable as the structured data feeding them. Clean schemas, explicit data types, deduplication, and reproducible transformations establish **data grounding and reliability** at the foundation—before analytics or AI agents act on the data.
-#
-# *Note: To run in under 15 minutes on Kaggle with zero external path issues, this script embeds the small sample `sales` and `customers` datasets directly in code and writes all outputs cleanly to `/kaggle/working/outputs` (or `./outputs` when run locally outside Kaggle).*
+# Why This Matters for Fourth Industrial Revolution (4IR) & AI Workflows:
+# In Agentic AI systems, downstream models, RAG/analytics pipelines, and automated decisions
+# are only as reliable as the structured data feeding them. Clean schemas, explicit data
+# types, deduplication, and reproducible transformations establish data grounding and
+# reliability at the foundation—before analytics or AI agents act on the data.
 
-# %%
 import io
 import json
 import os
@@ -127,11 +133,10 @@ print("Output directory:", BASE_OUT_DIR)
 print("Pandas version:", pd.__version__)
 print("Numpy version:", np.__version__)
 
-# %% [markdown]
-# ## Module 1: Quickstart — Basic Operations
-# Covers data loading, inspection, column selection, index/label slicing (`.loc` and `.iloc`), conditional filtering, and saving a filtered report.
+# Module 1: Quickstart — Basic Operations
+# Covers data loading, inspection, column selection, index/label slicing (.loc and .iloc),
+# conditional filtering, and saving a filtered report.
 
-# %%
 sales_df = load_sales_df()
 
 print("\n--- DataFrame Head ---")
@@ -170,11 +175,11 @@ with open(os.path.join(BASE_OUT_DIR, "verification_01_quickstart_basic.json"), "
 print("\nQUICKSTART_OK")
 print(json.dumps(verification_01, indent=2))
 
-# %% [markdown]
-# ## Module 2: Cleaning & Data Types
-# Covers missing-value inspection, median/mode imputation, dropping missing key identifiers, nullable `Int64` and `datetime64` conversions, deduplication, and memory optimization using `category` dtypes.
+# Module 2: Cleaning & Data Types
+# Covers missing-value inspection, median/mode imputation, dropping missing key identifiers,
+# nullable Int64 and datetime64 conversions, deduplication, and memory optimization
+# using category dtypes.
 
-# %%
 clean_sales = load_sales_df()
 
 print("\nMissing values per column before cleaning:")
@@ -213,11 +218,10 @@ with open(os.path.join(BASE_OUT_DIR, "verification_02_cleaning_and_dtypes.json")
 print("\nCLEANING_AND_DTYPES_OK")
 print(json.dumps(verification_02, indent=2))
 
-# %% [markdown]
-# ## Module 3: Groupby, Merge & Pivot Tables
-# Covers regional aggregations, left and inner joins with customer metadata, `pivot_table` reshaping across regions and categories, and chart generation.
+# Module 3: Groupby, Merge & Pivot Tables
+# Covers regional aggregations, left and inner joins with customer metadata, pivot_table
+# reshaping across regions and categories, and chart generation.
 
-# %%
 customers_df = load_customers_df()
 
 region_summary = (
@@ -280,13 +284,15 @@ with open(os.path.join(BASE_OUT_DIR, "verification_03_groupby_merge_pivot.json")
 print("\nGROUPBY_MERGE_PIVOT_OK")
 print(json.dumps(verification_03, indent=2))
 
-# %% [markdown]
-# ## Module 4: Time Series Analysis & Resampling
-# Covers datetime indexing, monthly resampling, 3-month rolling window averages, time-series plots, and CSV export.
+# Module 4: Time Series Analysis & Resampling
+# Covers datetime indexing, monthly resampling, 3-month rolling window averages,
+# time-series plots, and CSV export.
 
-# %%
 sales_ts = clean_sales.set_index("order_date").sort_index()
-monthly_sales = sales_ts["amount"].resample("M").sum().fillna(0)
+try:
+    monthly_sales = sales_ts["amount"].resample("ME").sum().fillna(0)
+except ValueError:
+    monthly_sales = sales_ts["amount"].resample("M").sum().fillna(0)
 rolling_mean_3m = monthly_sales.rolling(window=3).mean()
 
 monthly_plot_path = os.path.join(BASE_OUT_DIR, "monthly_sales_plot.png")
@@ -327,4 +333,4 @@ with open(os.path.join(BASE_OUT_DIR, "verification_04_time_series_and_resample.j
     json.dump(verification_04, f, indent=2)
 
 print("\nTIME_SERIES_OK")
-print(json.dumps(verification_04, indent=2))
+# print(json.dumps(verification_04, indent=2))
