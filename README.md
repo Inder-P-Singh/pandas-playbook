@@ -68,3 +68,36 @@ Commercial use, redistribution, or resale requires permission.
 ## License
 This project is released under a proprietary license.
 See LICENSE.txt for details.
+
+## 5. String Cleaning Edge Cases
+
+This example demonstrates how to clean inconsistent city names using Pandas.
+
+It handles:
+- Leading and trailing whitespace.
+- Inconsistent uppercase and lowercase characters.
+- Empty strings and whitespace-only values.
+- Missing values (None).
+
+### Run
+
+```bash
+python programs/05_string_cleaning_edge_cases.py
+```
+
+### Dependencies
+
+Uses Pandas, already included in `requirements.txt`.
+
+### Sample Output
+
+```text
+Cleaned city names:
+     city
+    tunis
+   sousse
+ monastir
+    <NA>
+    <NA>
+    <NA>
+```
